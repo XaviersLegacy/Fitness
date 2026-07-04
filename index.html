@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REVOLUTIONxFITNESS - Execution Matrix v3.5</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Algerian Brand Vibe Fallbacks */
+        .font-algerian {
+            font-family: 'Algerian', 'Impact', 'Arial Black', sans-serif;
+            letter-spacing: 0.08em;
+        }
+        .task-checked { text-decoration: line-through; color: #475569; }
+        .animate-pulse-slow { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .6; transform: scale(1.05); } }
+
+        /* Hyper-Vibrant Floating Words Animation Layer */
+        .floating-word {
+            position: fixed;
+            bottom: -100px;
+            pointer-events: none;
+            z-index: 100;
+            font-weight: 900;
+            text-transform: uppercase;
+            white-space: nowrap;
+            text-shadow: 0 0 12px currentColor, 0 0 2px rgba(255,255,255,0.8);
+            animation: floatUp var(--float-duration) cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) translateX(0) scale(0.5) rotate(var(--float-rotation));
+                opacity: 0;
+            }
+            15% {
+                opacity: 1;
+            }
+            80% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(-115vh) translateX(var(--float-drift)) scale(1.4) rotate(calc(var(--float-rotation) * 2));
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen pb-12 selection:bg-orange-500 selection:text-white overflow-x-hidden">
+
+    <!-- Floating Container Layer -->
+    <div id="floating-container" class="fixed inset-0 pointer-events-none overflow-hidden z-[100]"></div>
+
+    <!-- HEADER BLOCK -->
+    <header class="border-b border-orange-500/20 bg-slate-950/90 backdrop-blur-md sticky top-0 z-50 py-4 px-4 mb-6 shadow-lg shadow-orange-950/20">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <!-- Clickable Logo to Burst Words -->
+            <div onclick="burstFloatingWords(12)" class="flex items-center gap-3 w-full md:w-auto cursor-pointer group select-none">
+                <div class="h-11 w-11 bg-gradient-to-tr from-orange-500 via-red-500 to-amber-400 rounded-xl flex items-center justify-center shadow-lg shadow-orange-500/30 shrink-0 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-fire-glow text-white text-lg animate-pulse-slow"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-xl md:text-2xl font-algerian font-bold text-transparent bg-clip-text bg-gradient-to-r from-white via-orange-400 to-amber-400">REVOLUTIONxFITNESS</h1>
+                        <span class="text-[9px] uppercase font-bold tracking-widest px-1.5 py-0.5 bg-orange-500/20 text-orange-400 border border-orange-500/40 rounded animate-bounce">ENGAGE MATRIX</span>
+                    </div>
+                    <p class="text-xs text-slate-400 group-hover:text-orange-300 transition-colors">Touch brand to manually blast kinetic motivational particles</p>
+                </div>
+            </div>
+            
+            <div class="flex gap-2 items-center w-full md:w-auto justify-between md:justify-end border-t border-slate-900 pt-3 md:pt-0 md:border-t-0">
+                <div class="bg-slate-900/80 border border-slate-800 rounded-xl px-3 py-1.5 text-center min-w-[100px]">
+                    <span class="block text-[9px] uppercase tracking-wider text-orange-400 font-bold">System Sync</span>
+                    <span id="live-clock" class="font-mono font-bold text-xs text-amber-400 tracking-wide">00:00:00 AM</span>
+                </div>
+                <div class="bg-slate-900/80 border border-slate-800 rounded-xl px-3 py-1.5 text-center">
+                    <span class="block text-[9px] uppercase tracking-wider text-slate-500 font-bold">Active Cycle</span>
+                    <span id="week-range" class="font-semibold text-[11px] text-slate-300">Loading cycle...</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- SIDEBAR METRICS & STREAM HUD -->
+        <div class="lg:col-span-4 space-y-6 order-1 lg:order-2">
+            
+            <!-- REAL-TIME SCOREBOARD -->
+            <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-24 h-24 bg-orange-500/10 rounded-full blur-xl pointer-events-none"></div>
+                <div>
+                    <h2 class="text-base font-algerian text-white flex items-center gap-2">
+                        <i class="fa-solid fa-gauge-high text-orange-500"></i> REAL-TIME VELOCITY SCORE
+                    </h2>
+                    <p class="text-[11px] text-slate-400">Net delta tracking performance parameters.</p>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 bg-slate-950 p-3 rounded-xl border border-slate-850 text-center">
+                    <div class="p-1">
+                        <span class="block text-[9px] uppercase font-bold text-emerald-400 tracking-wider">GOOD COMPLY</span>
+                        <span id="score-good" class="font-mono text-base font-bold text-emerald-400">+0</span>
+                    </div>
+                    <div class="p-1 border-x border-slate-900">
+                        <span class="block text-[9px] uppercase font-bold text-rose-400 tracking-wider">BAD LEAK</span>
+                        <span id="score-bad" class="font-mono text-base font-bold text-rose-400">-0</span>
+                    </div>
+                    <div class="p-1">
+                        <span class="block text-[9px] uppercase font-bold text-orange-400 tracking-wider">NET DIFF</span>
+                        <span id="score-net" class="font-mono text-base font-bold text-white">0</span>
+                    </div>
+                </div>
+
+                <!-- Integrity Bar Metric -->
+                <div class="space-y-3 pt-2">
+                    <div>
+                        <div class="flex justify-between text-xs font-medium mb-1">
+                            <span class="text-slate-400">Routine Integration Ratio</span>
+                            <span id="score-consistency" class="text-orange-400 font-mono font-bold">0%</span>
+                        </div>
+                        <div class="w-full bg-slate-950 border border-slate-850 rounded-full h-2 overflow-hidden">
+                            <div id="bar-consistency" class="bg-gradient-to-r from-red-600 via-orange-500 to-yellow-400 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Category Progress Indicators -->
+                    <div class="pt-3 border-t border-slate-850 space-y-2.5 text-[11px]">
+                        <div>
+                            <div class="flex justify-between mb-0.5">
+                                <span class="text-slate-400">☀️ Morning Engine Space</span>
+                                <span id="score-morning" class="text-amber-400 font-mono font-semibold">0%</span>
+                            </div>
+                            <div class="w-full bg-slate-950 h-1 rounded-full overflow-hidden">
+                                <div id="bar-morning" class="bg-amber-400 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-0.5">
+                                <span class="text-slate-400">💪 Health, Force & Movement</span>
+                                <span id="score-health" class="text-cyan-400 font-mono font-semibold">0%</span>
+                            </div>
+                            <div class="w-full bg-slate-950 h-1 rounded-full overflow-hidden">
+                                <div id="bar-health" class="bg-cyan-400 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-0.5">
+                                <span class="text-slate-400">🌙 Evening Decompression</span>
+                                <span id="score-evening" class="text-fuchsia-400 font-mono font-semibold">0%</span>
+                            </div>
+                            <div class="w-full bg-slate-950 h-1 rounded-full overflow-hidden">
+                                <div id="bar-evening" class="bg-fuchsia-400 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STREAM HUD MOTIVATION LAYER -->
+            <div class="bg-gradient-to-b from-slate-900/80 to-slate-950 border border-orange-500/20 rounded-2xl p-5 shadow-2xl relative overflow-hidden">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-2">
+                        <div class="h-1.5 w-1.5 rounded-full bg-red-500 animate-ping"></div>
+                        <h3 class="text-xs font-bold uppercase tracking-widest text-orange-400 flex items-center gap-1.5">
+                            <i class="fa-solid fa-terminal"></i> AI Guidance Matrix Stream
+                        </h3>
+                    </div>
+                    <!-- Refresh Quote Node Button -->
+                    <button onclick="rotateSystemQuoteManual()" class="text-xs bg-slate-950 hover:bg-slate-900 border border-slate-800 text-slate-400 px-2 py-0.5 rounded-md hover:text-orange-400 transition-colors" title="Force rotate next quote formula">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                    </button>
+                </div>
+                
+                <div class="space-y-3">
+                    <div class="bg-slate-950 border border-slate-900 rounded-xl p-3.5 bg-gradient-to-r from-orange-950/30 via-slate-950 to-transparent border-l-2 border-l-orange-500">
+                        <h4 class="text-[10px] font-bold text-orange-400 uppercase tracking-wider mb-1 flex items-center gap-1">
+                            <i class="fa-solid fa-quote-left text-orange-500"></i> Manifest Logic Engine
+                        </h4>
+                        <p id="motivational-manifesto" class="text-[11px] font-mono text-slate-200 leading-relaxed uppercase tracking-wide">
+                            Evaluating routine execution parameters...
+                        </p>
+                    </div>
+                    <div class="bg-slate-950 border border-slate-900 rounded-xl p-3">
+                        <h4 class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
+                            <i class="fa-solid fa-circle-nodes text-cyan-400"></i> Intercept Strategy Analysis
+                        </h4>
+                        <p id="ai-coaching-text" class="text-xs text-slate-300 leading-relaxed italic">
+                            Awaiting verification loops. Trigger compliance checkmarks to synchronize localized coaching streams...
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN PROTOCOL OPERATIONS LAYER -->
+        <div class="lg:col-span-8 space-y-6 order-2 lg:order-1">
+            
+            <!-- CALENDAR SELECTION LAYER -->
+            <div id="day-tabs" class="grid grid-cols-7 p-1 bg-slate-950 rounded-xl border border-slate-850/80 gap-1 overflow-x-auto">
+                <!-- Dynamically assigned tabs -->
+            </div>
+
+            <!-- CHECKLIST SYSTEM CORE CARD -->
+            <div class="bg-slate-900/30 border border-slate-850 rounded-2xl shadow-xl p-4 md:p-6 transition-all">
+                
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-5 pb-5 border-b border-slate-900">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h2 id="selected-day-title" class="text-xl font-algerian font-bold text-white tracking-wide">Monday</h2>
+                            <div id="day-badge" class="text-[9px] uppercase tracking-wider px-2 py-0.5 rounded-md font-bold bg-slate-800 text-slate-300"></div>
+                        </div>
+                        <p id="selected-day-date" class="text-xs text-slate-400 mt-0.5">Syncing parameters...</p>
+                    </div>
+
+                    <!-- ENERGY DISPATCH REGISTRY -->
+                    <div class="bg-slate-950 border border-slate-850 p-1 rounded-xl flex items-center gap-0.5 w-full sm:w-auto overflow-x-auto">
+                        <span class="text-[9px] uppercase font-bold text-slate-500 px-2 tracking-wider whitespace-nowrap">Energy State:</span>
+                        <button onclick="setDayMood('⚡ Extreme')" class="mood-btn px-2.5 py-1 text-xs rounded-md transition-all hover:bg-slate-900" title="High Energy Focus">⚡</button>
+                        <button onclick="setDayMood('🔋 Stable')" class="mood-btn px-2.5 py-1 text-xs rounded-md transition-all hover:bg-slate-900" title="Consistent Engine">🔋</button>
+                        <button onclick="setDayMood('💤 Deficit')" class="mood-btn px-2.5 py-1 text-xs rounded-md transition-all hover:bg-slate-900" title="Low State Alert">💤</button>
+                        <button onclick="setDayMood('🧠 Friction')" class="mood-btn px-2.5 py-1 text-xs rounded-md transition-all hover:bg-slate-900" title="High Friction Neural State">🧠</button>
+                    </div>
+                </div>
+
+                <!-- PROGRESS METER -->
+                <div class="mb-5 bg-slate-950 rounded-xl p-3 border border-slate-900 flex items-center gap-4">
+                    <div class="flex-1">
+                        <div class="flex justify-between text-[11px] font-semibold mb-1 text-slate-400">
+                            <span>Target Execution Space</span>
+                            <span id="day-completion" class="text-orange-400 font-mono">0/0 Metrics</span>
+                        </div>
+                        <div class="w-full bg-slate-900 border border-slate-850 rounded-full h-2 overflow-hidden">
+                            <div id="day-progress-bar" class="bg-gradient-to-r from-red-500 via-orange-500 to-amber-400 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DYNAMIC PROTOCOL STREAMS -->
+                <div class="space-y-5">
+                    <div>
+                        <h3 class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2.5 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-amber-400 shadow-md shadow-amber-400/50 animate-pulse"></span> 
+                            Pending Log Backlog (<span id="undone-count">0</span>)
+                        </h3>
+                        <div id="undone-task-list" class="space-y-2"></div>
+                    </div>
+
+                    <div class="pt-3 border-t border-slate-900">
+                        <h3 class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2.5 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-md shadow-emerald-400/50"></span> 
+                            Processed Sync Log (<span id="done-count">0</span>)
+                        </h3>
+                        <div id="done-task-list" class="space-y-2"></div>
+                    </div>
+                </div>
+
+                <!-- INPUT GENERATOR COMPILER -->
+                <div class="mt-6 pt-5 border-t border-slate-900 flex flex-col sm:flex-row gap-2">
+                    <div class="flex gap-2 w-full">
+                        <select id="new-task-cat" class="bg-slate-950 border border-slate-850 rounded-xl px-2.5 text-xs text-slate-300 focus:outline-none focus:border-orange-500">
+                            <option value="morning">☀️ AM</option>
+                            <option value="health">💪 FORCE</option>
+                            <option value="evening">🌙 PM</option>
+                            <option value="custom">⚙️ GEN</option>
+                        </select>
+                        <input type="text" id="new-task-input" placeholder="Inject custom execution variable..." class="flex-1 px-3 py-2 text-xs md:text-sm bg-slate-950 border border-slate-850 rounded-xl focus:outline-none focus:border-orange-500 text-white placeholder:text-slate-600 transition-all">
+                    </div>
+                    <div class="flex gap-2 justify-end w-full sm:w-auto">
+                        <button id="add-task-btn" onclick="addCustomTask()" class="bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-500 hover:to-red-500 text-white px-5 py-2 rounded-xl text-xs font-bold transition-all shadow-lg shadow-orange-600/20 shrink-0 font-algerian">
+                            COMPILE
+                        </button>
+                        <button onclick="logManualBadHabit()" class="bg-rose-950/50 border border-rose-500/40 hover:bg-rose-900/60 text-rose-400 px-3 py-2 rounded-xl text-xs font-bold transition-all shrink-0 flex items-center gap-1.5" title="Instantly log a routine sleep-up / leakage">
+                            <i class="fa-solid fa-triangle-exclamation"></i> LEAK (-150)
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INTERCEPT INJECTION CARD -->
+            <div class="bg-slate-900/20 border border-slate-850 rounded-2xl p-4">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5 flex items-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> Program Recommendations Matrix
+                </h4>
+                <div id="ai-recommendations" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // --- EXPANDED QUOTE & WORDS POOLS DATA DICTIONARIES ---
+        const daysOfWeek = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+        
+        const defaultRoutine = [
+            { id: 'm1', text: "Sunrise Mobility Engine & 500ml Hydration", category: "morning", done: false, timeCompleted: null },
+            { id: 'm2', text: "Clean Micronutrient Fuel Protocol", category: "morning", done: false, timeCompleted: null },
+            { id: 'h1', text: "Deep Performance Focus Block (90 Mins)", category: "health", done: false, timeCompleted: null },
+            { id: 'h2', text: "High-Intensity Resolute Training Session", category: "health", done: false, timeCompleted: null },
+            { id: 'e1', text: "Digital Curfew / Absolute Screen Termination", category: "evening", done: false, timeCompleted: null },
+            { id: 'e2', text: "Metrics Audit & Core Track Calibration", category: "evening", done: false, timeCompleted: null }
+        ];
+
+        // Vibrant neon-accented kinetic animation asset registry
+        const floatingWordsPool = [
+            { text: "RISE", color: "text-orange-400" },
+            { text: "GRIND", color: "text-amber-300" },
+            { text: "CONQUER", color: "text-red-500" },
+            { text: "IGNITE", color: "text-yellow-300" },
+            { text: "FLOW", color: "text-cyan-400" },
+            { text: "DOMINATE", color: "text-fuchsia-500" },
+            { text: "NO EXCUSES", color: "text-red-400" },
+            { text: "EXECUTE", color: "text-emerald-400" },
+            { text: "REVOLUTION", color: "text-orange-500" },
+            { text: "FORCE", color: "text-violet-400" },
+            { text: "VELOCITY", color: "text-pink-500" },
+            { text: "FOCUS", color: "text-blue-400" },
+            { text: "DESTROY", color: "text-rose-600" },
+            { text: "MONK MODE", color: "text-amber-400" },
+            { text: "ZERO DELAY", color: "text-lime-400" },
+            { text: "INTENSITY", color: "text-orange-400" }
+        ];
+
+        // Massive quote algorithm array mapping parameter configurations
+        const masterQuoteLibrary = [
+            "Amateurs wait for emotional alignment. REVOLUTIONxFITNESS operators execute metrics on raw scheduling variables.",
+            "Friction isn't a stop sign; it's just cosmic data proving that your system is actively moving.",
+            "Your habits do not care how you feel. And honestly, neither does your progress.",
+            "The cost of discipline is always cheaper than the tax of unexpected regret.",
+            "Motivation is like a bad Wi-Fi signal—great when it's there, but you better learn how to operate offline.",
+            "Stop negotiating with your alarm clock. It’s an inanimate object, and right now, it is winning.",
+            "You don't need a flawless five-year blueprint today. You just need to dominate the next 90 minutes.",
+            "Of course it's heavy. If it were light, everyone would be walking around with your results.",
+            "Consistency isn't absolute perfection; it's refusing to let a temporary slip-up become a permanent decay trajectory.",
+            "The version of you that completes the protocol today is the exact architect who enjoys the momentum tomorrow.",
+            "You do not build a fortress by laying a million bricks. You place one brick as perfectly as possible, every single day.",
+            "Your mind will give up one thousand times before your physical structure actually fails. Ignore the static.",
+            "Sweat is just the structural waste leaving your past excuses behind.",
+            "The universe does not reward your intentions. It completely bows to your verified execution loops.",
+            "Be regular and orderly in your daily routine so that you may be violently revolutionary in your work.",
+            "You cannot conquer a kingdom if you cannot control your own hands, mouth, and morning habits.",
+            "Energy is generated through mechanical movement, not through horizontal wishing.",
+            "If you skip the integration sequence today, you pay compound interest on the weakness tomorrow.",
+            "Iron does not lie to you. The weights are an absolute direct mirror of your present level of resolve.",
+            "Discipline is simply choosing what you want most over what you want right now.",
+            "The hardest metric to log is always the first one. Break the inertia and the rest collapses under your velocity.",
+            "Do not expect trophies for doing what you natively promised yourself you would do when you were sober and focused."
+        ];
+
+        // Global States
+        let currentDayIndex = new Date().getDay(); 
+        let weekDates = [];
+        let userData = {};
+        let moodTracker = {};
+        let scoreState = { goodXP: 0, badXP: 0, netDifference: 0 };
+
+        const aiRecLibrary = [
+            { text: "10-min NSDR Protocol (Non-Sleep Deep Rest)", category: "health" },
+            { text: "Direct Sunlight Exposure Within 20 Mins of Wake", category: "morning" },
+            { text: "Batch Communication Intercept Window (2x Daily)", category: "health" },
+            { text: "Magnesium Deployment / Screen Curfew Expansion", category: "evening" }
+        ];
+
+        // --- FLOATING ENGINE MODULATORS ---
+        function triggerSingleFloatingWord() {
+            const container = document.getElementById('floating-container');
+            if (!container) return;
+
+            const randomizedAsset = floatingWordsPool[Math.floor(Math.random() * floatingWordsPool.length)];
+            const element = document.createElement('div');
+            
+            element.className = `floating-word font-algerian ${randomizedAsset.color}`;
+            element.innerText = randomizedAsset.text;
+
+            const randomX = Math.floor(Math.random() * 85) + 5; 
+            const randomDuration = (Math.random() * 1.8 + 2.0).toFixed(2); // Dynamic fast velocity speeds
+            const randomDrift = Math.floor(Math.random() * 160 - 80); 
+            const randomRotation = Math.floor(Math.random() * 40 - 20); 
+
+            element.style.left = `${randomX}%`;
+            element.style.setProperty('--float-duration', `${randomDuration}s`);
+            element.style.setProperty('--float-drift', `${randomDrift}px`);
+            element.style.setProperty('--float-rotation', `${randomRotation}deg`);
+
+            container.appendChild(element);
+
+            setTimeout(() => { element.remove(); }, parseFloat(randomDuration) * 1000);
+        }
+
+        // Kinetic explosion controller loop triggered by logo clicks
+        function burstFloatingWords(count = 10) {
+            for (let i = 0; i < count; i++) {
+                setTimeout(triggerSingleFloatingWord, i * 90);
+            }
+        }
+
+        function rotateSystemQuoteManual() {
+            const manifestoEl = document.getElementById('motivational-manifesto');
+            const randomQuote = masterQuoteLibrary[Math.floor(Math.random() * masterQuoteLibrary.length)];
+            manifestoEl.innerText = randomQuote;
+            burstFloatingWords(4);
+        }
+
+        // --- SCORE ENGINE SYSTEMS ---
+        function calculateRealTimeScores() {
+            let compiledGood = 0;
+            let compiledBad = 0;
+
+            Object.keys(userData).forEach(dateStr => {
+                const tasks = userData[dateStr] || [];
+                tasks.forEach(task => { if (task.done) compiledGood += 150; });
+            });
+
+            if(localStorage.getItem('rev_fit_manual_bad_xp')) {
+                compiledBad += parseInt(localStorage.getItem('rev_fit_manual_bad_xp'), 10) || 0;
+            }
+
+            scoreState.goodXP = compiledGood;
+            scoreState.badXP = compiledBad;
+            scoreState.netDifference = compiledGood - compiledBad;
+
+            document.getElementById('score-good').innerText = `+${scoreState.goodXP}`;
+            document.getElementById('score-bad').innerText = `-${scoreState.badXP}`;
+            
+            const netEl = document.getElementById('score-net');
+            netEl.innerText = scoreState.netDifference;
+            netEl.className = scoreState.netDifference >= 0 ? "font-mono text-base font-bold text-emerald-400" : "font-mono text-base font-bold text-red-500";
+        }
+
+        function logManualBadHabit() {
+            let currentLeak = parseInt(localStorage.getItem('rev_fit_manual_bad_xp'), 10) || 0;
+            currentLeak += 150;
+            localStorage.setItem('rev_fit_manual_bad_xp', currentLeak);
+            
+            saveState();
+            renderActiveDay();
+            burstFloatingWords(3);
+        }
+
+        // --- CORE LOGIC FLOW CONTROLLERS ---
+        function runLiveClock() {
+            setInterval(() => {
+                const now = new Date();
+                let hours = now.getHours();
+                const minutes = String(now.getMinutes()).padStart(2, '0');
+                const seconds = String(now.getSeconds()).padStart(2, '0');
+                const ampm = hours >= 12 ? 'PM' : 'AM';
+                hours = hours % 12 || 12;
+                document.getElementById('live-clock').innerText = `${String(hours).padStart(2, '0')}:${minutes}:${seconds} ${ampm}`;
+            }, 1000);
+        }
+
+        function initWeekDates() {
+            const today = new Date();
+            const currentDay = today.getDay();
+            const startOfWeek = new Date(today);
+            startOfWeek.setDate(today.getDate() - currentDay);
+
+            weekDates = [];
+            for (let i = 0; i < 7; i++) {
+                const date = new Date(startOfWeek);
+                date.setDate(startOfWeek.getDate() + i);
+                weekDates.push(date);
+            }
+
+            const options = { month: 'short', day: 'numeric' };
+            document.getElementById('week-range').innerText = `${weekDates[0].toLocaleDateString('en-US', options)} - ${weekDates[6].toLocaleDateString('en-US', options)}, ${weekDates[6].getFullYear()}`;
+        }
+
+        function loadState() {
+            initWeekDates();
+            const savedData = localStorage.getItem('rev_fit_data_v3');
+            const savedMoods = localStorage.getItem('rev_fit_moods_v3');
+            
+            if (savedData) {
+                userData = JSON.parse(savedData);
+            } else {
+                weekDates.forEach((date) => {
+                    const dateStr = date.toISOString().split('T')[0];
+                    userData[dateStr] = JSON.parse(JSON.stringify(defaultRoutine));
+                });
+                saveState();
+            }
+            moodTracker = savedMoods ? JSON.parse(savedMoods) : {};
+            calculateRealTimeScores();
+        }
+
+        function saveState() {
+            localStorage.setItem('rev_fit_data_v3', JSON.stringify(userData));
+            localStorage.setItem('rev_fit_moods_v3', JSON.stringify(moodTracker));
+            calculateScoresAndGenerateAIGuidance();
+            calculateRealTimeScores();
+        }
+
+        function updateScoreElement(textId, barId, score) {
+            const txtEl = document.getElementById(textId);
+            const barEl = document.getElementById(barId);
+            if (txtEl) txtEl.innerText = `${score}%`;
+            if (barEl) barEl.style.width = `${score}%`;
+        }
+
+        function calculateScoresAndGenerateAIGuidance() {
+            let totalPossible = 0;
+            let totalDone = 0;
+            let catCounters = { morning: { total: 0, done: 0 }, health: { total: 0, done: 0 }, evening: { total: 0, done: 0 } };
+
+            weekDates.forEach((date) => {
+                const dateStr = date.toISOString().split('T')[0];
+                const dayTasks = userData[dateStr] || [];
+                dayTasks.forEach(task => {
+                    totalPossible++;
+                    if (task.done) totalDone++;
+                    if (catCounters[task.category]) {
+                        catCounters[task.category].total++;
+                        if (task.done) catCounters[task.category].done++;
+                    }
+                });
+            });
+
+            const overallCompliance = totalPossible > 0 ? Math.round((totalDone / totalPossible) * 100) : 0;
+            updateScoreElement('score-consistency', 'bar-consistency', overallCompliance);
+
+            Object.keys(catCounters).forEach(cat => {
+                const c = catCounters[cat];
+                const score = c.total > 0 ? Math.round((c.done / c.total) * 100) : 0;
+                updateScoreElement(`score-${cat}`, `bar-${cat}`, score);
+            });
+
+            const manifestoEl = document.getElementById('motivational-manifesto');
+            const adviceEl = document.getElementById('ai-coaching-text');
+
+            // Intelligently select static quotes based on real overall metric completions
+            if (overallCompliance === 0) {
+                manifestoEl.innerText = masterQuoteLibrary[0];
+                adviceEl.innerText = "System completely static. Initializing structural optimization routines. Check an item to drop kinetic particles.";
+            } else if (overallCompliance < 40) {
+                manifestoEl.innerText = masterQuoteLibrary[5]; // Negotiating with alarm
+                adviceEl.innerText = "🚨 ENGINE DROPPING OUT: High-friction decay threshold reached. Forgo analysis paralysis and process the closest metric block immediately.";
+            } else if (overallCompliance < 80) {
+                manifestoEl.innerText = masterQuoteLibrary[8]; // Consistency definition
+                adviceEl.innerText = "🚀 STABLE ENGINE COMPILING: Growth curves are scaling perfectly. The localized system variables register clean compliance parameters.";
+            } else {
+                manifestoEl.innerText = masterQuoteLibrary[9]; // The version of you that completes
+                adviceEl.innerText = "🔥 OMNIPRESENT DISCIPLINE VERIFIED: Absolute elite operational metrics detected. Autumnal loop conditions normalized. Autopilot mechanics active.";
+            }
+        }
+
+        // --- SCREEN RENDERING PIPELINES ---
+        function renderTabs() {
+            const tabsContainer = document.getElementById('day-tabs');
+            tabsContainer.innerHTML = '';
+
+            weekDates.forEach((date, index) => {
+                const dateStr = date.toISOString().split('T')[0];
+                const dayTasks = userData[dateStr] || [];
+                const doneCount = dayTasks.filter(t => t.done).length;
+                const totalCount = dayTasks.length;
+                const isToday = new Date().toDateString() === date.toDateString();
+                const currentMood = moodTracker[dateStr] ? moodTracker[dateStr].split(' ')[0] : '';
+
+                const activeClass = index === currentDayIndex 
+                    ? 'bg-gradient-to-b from-orange-500 to-red-600 text-white shadow-lg border-orange-400 font-bold' 
+                    : 'text-slate-400 hover:text-slate-200 bg-slate-900/80 border-transparent hover:bg-slate-900';
+
+                const todayIndicator = isToday ? '<span class="absolute top-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-yellow-400 rounded-full shadow-glow"></span>' : '';
+
+                const tab = document.createElement('button');
+                tab.className = `flex flex-col items-center py-2 px-1.5 rounded-xl text-[10px] transition-all border relative min-w-[55px] ${activeClass}`;
+                tab.onclick = () => switchDay(index);
+                tab.innerHTML = `
+                    ${todayIndicator}
+                    <span class="text-[8px] uppercase tracking-wider opacity-60 font-bold">${daysOfWeek[index].substring(0,3)}</span>
+                    <span class="text-sm font-mono mt-0.5">${date.getDate()}</span>
+                    <span class="text-[8px] font-semibold opacity-90 mt-1 bg-slate-950/60 px-1 rounded transform scale-90">${doneCount}/${totalCount}${currentMood}</span>
+                `;
+                tabsContainer.appendChild(tab);
+            });
+        }
+
+        function renderActiveDay() {
+            const activeDate = weekDates[currentDayIndex];
+            const dateStr = activeDate.toISOString().split('T')[0];
+            const tasks = userData[dateStr] || [];
+
+            document.getElementById('selected-day-title').innerText = daysOfWeek[currentDayIndex];
+            document.getElementById('selected-day-date').innerText = activeDate.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+            const dayBadge = document.getElementById('day-badge');
+            if (moodTracker[dateStr]) {
+                dayBadge.innerText = moodTracker[dateStr];
+                dayBadge.className = "text-[9px] uppercase tracking-wider px-2 py-0.5 rounded-md font-bold bg-orange-500/20 text-orange-400 border border-orange-500/40";
+            } else {
+                dayBadge.innerText = "Unlogged State";
+                dayBadge.className = "text-[9px] uppercase tracking-wider px-2 py-0.5 rounded-md font-bold bg-slate-800 text-slate-400";
+            }
+
+            const totalTasks = tasks.length;
+            const completedTasks = tasks.filter(t => t.done).length;
+            const remainingTasks = totalTasks - completedTasks;
+
+            document.getElementById('day-completion').innerText = `${completedTasks}/${totalTasks} Sync Ticks`;
+            document.getElementById('undone-count').innerText = remainingTasks;
+            document.getElementById('done-count').innerText = completedTasks;
+            
+            const pct = totalTasks > 0 ? (completedTasks / totalTasks) * 100 : 0;
+            document.getElementById('day-progress-bar').style.width = `${pct}%`;
+
+            const undoneContainer = document.getElementById('undone-task-list');
+            const doneContainer = document.getElementById('done-task-list');
+            
+            undoneContainer.innerHTML = '';
+            doneContainer.innerHTML = '';
+
+            tasks.forEach((task) => {
+                const item = document.createElement('div');
+                item.className = `flex items-center justify-between p-3 ${task.done ? 'bg-slate-950/50 border-slate-900' : 'bg-slate-900/50 border-slate-850'} border rounded-xl transition-all group hover:border-slate-700`;
+                
+                let tagColor = 'bg-slate-500';
+                if(task.category === 'morning') tagColor = 'bg-amber-400';
+                if(task.category === 'health') tagColor = 'bg-cyan-400';
+                if(task.category === 'evening') tagColor = 'bg-fuchsia-400';
+
+                const timeBadge = task.timeCompleted 
+                    ? `<span class="text-[9px] font-mono text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20 flex items-center gap-1"><i class="fa-regular fa-clock"></i> ${task.timeCompleted}</span>` 
+                    : '';
+
+                item.innerHTML = `
+                    <div class="flex items-center gap-2.5 flex-1 select-none">
+                        <input type="checkbox" class="w-4 h-4 accent-orange-500 bg-slate-950 border-slate-800 rounded cursor-pointer transition-all shrink-0" ${task.done ? 'checked' : ''} onchange="toggleTask('${dateStr}', '${task.id}', this.checked)">
+                        <span class="text-xs font-medium transition-all ${task.done ? 'task-checked' : 'text-slate-200'} leading-snug">${task.text}</span>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0 ml-2">
+                        ${timeBadge}
+                        <span class="w-1.5 h-1.5 rounded-full ${tagColor}" title="Category: ${task.category}"></span>
+                        <button onclick="deleteTask(event, '${dateStr}', '${task.id}')" class="text-slate-600 hover:text-rose-400 lg:opacity-0 group-hover:opacity-100 p-1 text-xs transition-all">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                `;
+
+                if (task.done) { doneContainer.appendChild(item); } else { undoneContainer.appendChild(item); }
+            });
+
+            if (remainingTasks === 0) undoneContainer.innerHTML = `<p class="text-slate-500 text-xs py-3 text-center italic">🎉 All program matrices completely satisfied.</p>`;
+            if (completedTasks === 0) doneContainer.innerHTML = `<p class="text-slate-600 text-xs py-3 text-center italic">Awaiting initial metric verifications...</p>`;
+
+            renderAIRecommendations(dateStr);
+        }
+
+        function renderAIRecommendations(dateStr) {
+            const container = document.getElementById('ai-recommendations');
+            container.innerHTML = '';
+            
+            const currentTaskTexts = (userData[dateStr] || []).map(t => t.text.toLowerCase());
+            const filteredRecs = aiRecLibrary.filter(r => !currentTaskTexts.includes(r.text.toLowerCase())).slice(0, 2);
+
+            filteredRecs.forEach(rec => {
+                const btn = document.createElement('button');
+                btn.className = "text-left w-full p-2 bg-slate-950 hover:bg-orange-950/20 border border-slate-900 hover:border-orange-500/30 rounded-xl text-[10px] text-slate-400 flex items-center justify-between gap-2 group transition-all";
+                btn.onclick = () => injectRecommendedTask(rec.text, rec.category);
+                btn.innerHTML = `
+                    <span class="truncate"><strong class="text-orange-500 font-semibold">[+]</strong> ${rec.text}</span>
+                    <i class="fa-solid fa-plus opacity-0 group-hover:opacity-100 text-orange-400 transition-all text-xs shrink-0"></i>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        // --- INTERACTIVE ACTIONS CONTROLLERS ---
+        function switchDay(index) {
+            currentDayIndex = index;
+            renderActiveDay();
+            renderTabs();
+        }
+
+        function setDayMood(moodString) {
+            const activeDate = weekDates[currentDayIndex];
+            const dateStr = activeDate.toISOString().split('T')[0];
+            moodTracker[dateStr] = moodString;
+            saveState();
+            renderActiveDay();
+            renderTabs();
+        }
+
+        function toggleTask(dateStr, taskId, isChecked) {
+            const dayTasks = userData[dateStr] || [];
+            const task = dayTasks.find(t => t.id === taskId);
+            if (task) {
+                task.done = isChecked;
+                if (isChecked) {
+                    const timeNow = new Date();
+                    task.timeCompleted = timeNow.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+                    burstFloatingWords(5); // Trigger interactive particles upon tracking compliance
+                } else {
+                    task.timeCompleted = null;
+                }
+                saveState();
+                renderActiveDay();
+                renderTabs();
+            }
+        }
+
+        function addCustomTask() {
+            const input = document.getElementById('new-task-input');
+            const catSelect = document.getElementById('new-task-cat');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const dateStr = weekDates[currentDayIndex].toISOString().split('T')[0];
+            userData[dateStr].push({ id: 'custom_' + Date.now(), text: text, category: catSelect.value, done: false, timeCompleted: null });
+
+            input.value = '';
+            saveState();
+            renderActiveDay();
+            renderTabs();
+        }
+
+        function injectRecommendedTask(text, category) {
+            const dateStr = weekDates[currentDayIndex].toISOString().split('T')[0];
+            userData[dateStr].push({ id: 'rec_' + Date.now(), text: text, category: category, done: false, timeCompleted: null });
+            saveState();
+            renderActiveDay();
+            renderTabs();
+        }
+
+        function deleteTask(event, dateStr, taskId) {
+            event.stopPropagation();
+            userData[dateStr] = userData[dateStr].filter(t => t.id !== taskId);
+            saveState();
+            renderActiveDay();
+            renderTabs();
+        }
+
+        // --- SYSTEM ENGINE BOOT SEQUENCE ---
+        window.onload = function() {
+            runLiveClock();
+            loadState();
+            renderTabs();
+            renderActiveDay();
+        };
+    </script>
+</body>
+</html>
